@@ -258,6 +258,10 @@ section{padding:50px 0}
 .shot .many{position:absolute;right:10px;bottom:10px;z-index:2;font-family:var(--mono);font-weight:600;font-size:11px;background:var(--pink);border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;color:var(--text)}
 @media (max-width:640px){.wlight{padding:52px 12px 16px;min-height:520px}.wl-nav{width:36px;height:36px;font-size:17px}}
 
+.wsoon{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:46px 20px;border:2px dashed var(--line);border-radius:22px;background:var(--panel);color:var(--text)}
+.wsoon .clover{width:28px;height:28px}
+.wsoon b{font-family:var(--cute);font-weight:400;font-size:20px}
+.wsoon span{font-size:14px;color:var(--sub)}
 .wnote{font-size:13.5px;color:var(--sub);margin:-4px 0 12px;max-width:none}
 .wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .wtab{-webkit-appearance:none;appearance:none;font:inherit;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--text);cursor:pointer;transition:.15s}
@@ -644,16 +648,7 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
       </div>
       <!-- 페이셜: 칸 복사해서 늘리면 됨. 예) <div class="shot"><img src="사진.png" alt=""><span>SOOP ○○님</span></div> -->
       <div class="wpanel" data-t="facial">
-        <button class="warrow prev" aria-label="이전">‹</button>
-        <div class="wtrack">
-          <div class="shot"><span>페이셜</span></div>
-          <div class="shot"><span>페이셜</span></div>
-          <div class="shot"><span>페이셜</span></div>
-          <div class="shot"><span>페이셜</span></div>
-          <div class="shot"><span>페이셜</span></div>
-          <div class="shot"><span>페이셜</span></div>
-        </div>
-        <button class="warrow next" aria-label="다음">›</button>
+        <div class="wsoon"><i class="clover"></i><b>페이셜 작업물은 준비 중입니다</b><span>곧 기본 페이셜 · 특수 표정 · 뽀잉눈 등 영상으로 채워질 예정이에요.</span></div>
       </div>
       <div class="wlight" id="wlight"><button class="wclose" aria-label="닫기">✕</button><button class="wl-nav prev" aria-label="이전 사진">‹</button><div class="wl-img"><img alt="크게 보기"></div><button class="wl-nav next" aria-label="다음 사진">›</button><div class="wl-cnt"></div><div class="wl-cap"><b></b><small></small></div></div>
     </div>
@@ -1027,6 +1022,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   const tabs=document.querySelectorAll('.wtab'), panels=document.querySelectorAll('.wpanel');
   function arrows(p){
     const t=p.querySelector('.wtrack'), pv=p.querySelector('.prev'), nx=p.querySelector('.next');
+    if(!t||!pv||!nx) return;
     pv.disabled=t.scrollLeft<=4; nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
   }
   tabs.forEach(b=>b.addEventListener('click',()=>{
@@ -1034,6 +1030,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
     panels.forEach(p=>{p.classList.toggle('on',p.dataset.t===b.dataset.t); if(p.classList.contains('on')) arrows(p);});
   }));
   panels.forEach(p=>{
+    if(!p.querySelector('.wtrack')) return;
     const t=p.querySelector('.wtrack'), step=()=>t.querySelector('.shot').offsetWidth+14;
     p.querySelector('.prev').onclick=()=>t.scrollBy({left:-step()*2,behavior:'smooth'});
     p.querySelector('.next').onclick=()=>t.scrollBy({left:step()*2,behavior:'smooth'});
