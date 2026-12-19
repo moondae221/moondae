@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBFAF5; --panel:#FFFFFF; --line:#EEEBDF; --ink:#55514A; --text:#6A655C; --sub:#A09C90;
-  --green:#DDE7BC; --green-soft:#F3F7E6; --green-deep:#93AA5C;
-  --pink:#F5DAE3; --pink-soft:#FDF4F7; --pink-deep:#E595B3;
+  --bg:#FBFAF5; --panel:#FFFFFF; --line:#EEEBDF; --ink:#4A463F; --text:#3F3B35; --sub:#6F6A60;
+  --green:#DDE7BC; --green-soft:#F3F7E6; --green-deep:#6F8A3C;
+  --pink:#F5DAE3; --pink-soft:#FDF4F7; --pink-deep:#D0628C;
   --accent:var(--pink-deep); --accent-soft:var(--pink-soft); --lime:var(--green); --rose:var(--pink-deep);
   --mono:'Fredoka',Pretendard,sans-serif;
   --cute:'Jua',Pretendard,sans-serif;
@@ -245,7 +245,7 @@ button{color:var(--text)}
 .legend .k{background:var(--green-deep)}
 .legend .w{background:#F9E2EA}
 .legend .o{background:var(--green)}
-.legend .x{background:#E6E3D9}
+.legend .x{background:#F9DDE6}
 .cal-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
 .week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .week div{text-align:center;font-weight:700;font-size:12px;color:var(--sub);padding:4px 0}
@@ -255,9 +255,9 @@ button{color:var(--text)}
 .day.we .n{color:var(--pink-deep)}
 .day.w{background:#FCEEF3}
 .day.o{background:#F1F6E0}
-.day.x{background:#F1EFE7}
-.day.x .n{color:#B9B4A7}
-.day.x .t{color:#A09C90}
+.day.x{background:#FCEEF3}
+.day.x .n{color:var(--text)}
+.day.x .t{color:var(--pink-deep)}
 .day.off{background:var(--panel);border:2px dashed var(--green)}
 .day.off::after{content:"";position:absolute;right:6px;bottom:5px;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23A6BF72'%3E%3Cpath d='M12 12C6.5 7.5 7 2 12 4.6C17 2 17.5 7.5 12 12Z' transform='rotate(0 12 12)'/%3E%3Cpath d='M12 12C6.5 7.5 7 2 12 4.6C17 2 17.5 7.5 12 12Z' transform='rotate(90 12 12)'/%3E%3Cpath d='M12 12C6.5 7.5 7 2 12 4.6C17 2 17.5 7.5 12 12Z' transform='rotate(180 12 12)'/%3E%3Cpath d='M12 12C6.5 7.5 7 2 12 4.6C17 2 17.5 7.5 12 12Z' transform='rotate(270 12 12)'/%3E%3C/g%3E%3Cpath d='M13 13Q16 17 18.5 22' stroke='%23A6BF72' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .day.today{box-shadow:0 0 0 2px var(--pink-deep)}
@@ -271,6 +271,20 @@ button{color:var(--text)}
 .agenda li i.clover{border:0;border-radius:0;width:15px;height:15px;margin-left:-4px}
 .agenda li .d{margin-left:auto;font-family:var(--mono);font-weight:600;color:var(--sub);font-size:12px;white-space:nowrap}
 .agenda .none{color:var(--sub);font-size:13px;padding:8px 0}
+.slotlist li{display:block!important;padding:12px 0!important}
+.slotlist .sm-top{display:flex;justify-content:space-between;align-items:center}
+.slotlist .sm-top b{font-family:var(--cute);font-weight:400;font-size:18px}
+.slotlist .st{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;border:1.5px solid var(--ink)}
+.slotlist .full .st{background:var(--pink);color:var(--text)}
+.slotlist .open .st{background:var(--green)}
+.slotlist .tbd .st{background:var(--panel);color:var(--sub);border-color:#D9D4C4;border-style:dashed}
+.slotlist .dots{display:flex;gap:6px;margin:10px 0 2px}
+.agenda .slotlist i.slot{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px dashed #C9C4B6;background:var(--panel)}
+.agenda .slotlist i.slot.on{border:1.5px solid var(--ink);background:var(--pink)}
+.agenda .slotlist .full i.slot.on{background:var(--pink)}
+.slotlist small{font-size:11.5px;color:var(--sub)}
+.day.x .t{color:var(--pink-deep)}
+.day.off .t{color:var(--green-deep)}
 .tl-note{font-size:12px;color:var(--sub);margin-top:14px}
 @media (max-width:860px){.cal-wrap{grid-template-columns:1fr}.day{border-radius:10px;padding:4px 5px;font-size:12px}.day .t{display:none}.days,.week{gap:4px}}
 
@@ -631,7 +645,7 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
           <div class="week"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
           <div class="days" id="days"></div>
         </div>
-        <div class="agenda"><h4>이번 달 일정</h4><ul id="agenda"></ul></div>
+        <div class="agenda"><h4>월별 슬롯 현황</h4><ul id="agenda" class="slotlist"></ul></div>
       </div>
       <p class="tl-note">※ 일정은 변동될 수 있으며, 문의 시 다시 한 번 확인 부탁드립니다.</p>
     </div>
@@ -810,49 +824,49 @@ function select(id){
 select('face');
 
 /* ===== 일정 데이터 (YYYY-MM-DD) ===== */
-const OPEN=[ // 작업 가능
-  {from:'2027-02-01',to:'2027-02-28',label:'2월 작업 가능'}
-];
-const OFF=[]; // 휴무 (지금은 안 씀)
-// 마감 (슬롯 꽉 찬 기간)
-const CLOSED=[
-  {from:'2026-12-01',to:'2026-12-31',label:'12월 마감'},
-  {from:'2027-01-01',to:'2027-01-31',label:'1월 마감'}
-];
+/* ===== 월별 슬롯 (여기만 고치면 달력 + 슬롯 현황이 같이 바뀜) =====
+   total: 그 달 받는 슬롯 수 / used: 찬 슬롯 수  → used가 total과 같으면 자동으로 '마감' */
+const SLOTS={
+  '2026-12':{total:4, used:4},
+  '2027-01':{total:4, used:4},
+  '2027-02':{total:4, used:0}
+};
+const OFF=[];          // 휴무 날짜 예) '2027-02-14'
+const WEEKLY_OFF=[];   // 매주 쉬는 요일 (0=일 ~ 6=토) 예) [0]
 
 let view=new Date(); view.setDate(1);
 const pad=n=>String(n).padStart(2,'0');
+const slotOf=(y,m)=>SLOTS[`${y}-${pad(m+1)}`];
 function render(){
   const y=view.getFullYear(), m=view.getMonth(), days=new Date(y,m+1,0).getDate();
   document.getElementById('monthLabel').textContent=`${y}.${pad(m+1)}`;
-  const key=d=>`${y}-${pad(m+1)}-${pad(d)}`;
-  const inR=(k,r)=>k>=r.from&&k<=r.to;
+  const key=d=>`${y}-${pad(m+1)}-${pad(d)}`, sl=slotOf(y,m);
+  const full=sl&&sl.used>=sl.total;
   const today=new Date(), tk=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
   let html='';
   for(let i=0;i<new Date(y,m,1).getDay();i++) html+='<div class="day empty"></div>';
   for(let d=1;d<=days;d++){
-    const k=key(d), wd=new Date(y,m,d).getDay(); const cls=['day'];
-    let t='';
+    const k=key(d), wd=new Date(y,m,d).getDay(), cls=['day']; let t='';
     if(wd===0||wd===6) cls.push('we');
-    if(OFF.includes(k)) cls.push('off');
-    else{
-      const o=OPEN.find(r=>inR(k,r)), x=CLOSED.find(r=>inR(k,r));
-      if(x){cls.push('x'); if(k===x.from||d===1) t=x.label;}
-      else if(o){cls.push('o'); if(k===o.from||d===1) t=o.label;}
-    }
+    if(OFF.includes(k)||WEEKLY_OFF.includes(wd)){ cls.push('off'); t='휴무'; }
+    else if(sl){ if(full){cls.push('x'); t='마감';} else cls.push('o'); }
     if(k===tk) cls.push('today');
     html+=`<div class="${cls.join(' ')}"><span class="n">${d}</span><span class="t">${t}</span></div>`;
   }
   document.getElementById('days').innerHTML=html;
-  // agenda
-  const ms=`${y}-${pad(m+1)}-01`, me=key(days);
-  const md=s=>s.slice(5).replace('-','.');
-  const items=[
-    ...CLOSED.filter(r=>r.to>=ms&&r.from<=me).map(r=>({c:'#E6E3D9',l:r.label,d:`${md(r.from)} – ${md(r.to)}`,s:r.from})),
-    ...OPEN.filter(r=>r.to>=ms&&r.from<=me).map(r=>({c:'var(--green)',l:r.label,d:`${md(r.from)} – ${md(r.to)}`,s:r.from})),
-    ...OFF.filter(k=>k>=ms&&k<=me).map(k=>({c:'#fff',l:'휴무 <i class="clover"></i>',d:md(k),s:k}))
-  ].sort((a,b)=>a.s<b.s?-1:1);
-  document.getElementById('agenda').innerHTML=items.length?items.map(i=>`<li><i style="background:${i.c}"></i>${i.l}<span class="d">${i.d}</span></li>`).join(''):'<li class="none">등록된 일정이 없습니다.</li>';
+  // 월별 슬롯 현황: 보고 있는 달부터 3개월
+  const clover=on=>`<i class="slot${on?' on':''}"></i>`;
+  let list='';
+  for(let i=0;i<3;i++){
+    const dt=new Date(y,m+i,1), s2=slotOf(dt.getFullYear(),dt.getMonth());
+    let st='일정 미정', cl='tbd', dots='', sub='';
+    if(s2){ const left=Math.max(0,s2.total-s2.used);
+      st=left?`${left}자리 남음`:'마감'; cl=left?'open':'full';
+      dots=Array.from({length:s2.total},(_,j)=>clover(j<s2.used)).join('');
+      sub=`${s2.total}자리 중 ${s2.used}자리 예약 완료`; }
+    list+=`<li class="${cl}"><div class="sm-top"><b>${dt.getMonth()+1}월</b><span class="st">${st}</span></div>${dots?`<div class="dots">${dots}</div>`:''}</li>`;
+  }
+  document.getElementById('agenda').innerHTML=list;
 }
 document.getElementById('prev').onclick=()=>{view.setMonth(view.getMonth()-1);render()};
 document.getElementById('next').onclick=()=>{view.setMonth(view.getMonth()+1);render()};
