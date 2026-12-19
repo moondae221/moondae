@@ -258,6 +258,7 @@ section{padding:50px 0}
 .shot .many{position:absolute;right:10px;bottom:10px;z-index:2;font-family:var(--mono);font-weight:600;font-size:11px;background:var(--pink);border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;color:var(--text)}
 @media (max-width:640px){.wlight{padding:52px 12px 16px;min-height:520px}.wl-nav{width:36px;height:36px;font-size:17px}}
 
+.wnote{font-size:13.5px;color:var(--sub);margin:-4px 0 12px;max-width:none}
 .wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .wtab{-webkit-appearance:none;appearance:none;font:inherit;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--text);cursor:pointer;transition:.15s}
 .wtab:hover{background:var(--pink-soft)}
@@ -602,6 +603,7 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
       <div><div class="idx">02 · works</div><h2>작업물</h2></div>
     </div>
     <!-- 맨 위 뷰포트 슬라이드에 특정 작업물만 띄우고 싶으면 그 칸에 data-pick 추가: <div class="shot" data-pick> / 빼고 싶으면 data-nopick -->
+    <p class="wnote">※ 앞쪽에 있을수록 최근 작업물입니다.</p>
     <div class="wtabs">
       <button class="wtab on" data-t="original">오리지널</button>
       <button class="wtab" data-t="reshape">원화 성형</button>
@@ -632,7 +634,7 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
         <button class="warrow prev" aria-label="이전">‹</button>
         <div class="wtrack">
           <div class="shot" data-nopick data-desc="원화 · 끼룩이 작가님"><img loading="lazy" src="img/img/w_e9671645ed.webp" alt="SOOP 단미♠ 님"><img loading="lazy" src="img/img/w_01f909d70f.webp" alt="SOOP 단미♠ 님 정면"><span>SOOP 단미♠ 님</span></div>
-          <div class="shot" data-desc="원화 · 기존 Live2D 모델 기반"><img loading="lazy" src="img/img/w_2a4713d28b.webp" alt="치지직 까망 님"><img loading="lazy" src="img/img/w_ee5e25137a.webp" alt="치지직 까망 님 원화 / 3D 비교"><span>치지직 까망 님</span></div><div class="shot" data-desc="원화 · 끼룩이 작가님&#10;※ 신청자분 요청으로 원화에서 일부 수정된 부분이 있습니다."><img loading="lazy" src="img/img/w_3bea0c33d8.webp" alt="SOOP 하츠☆ 님" style="--pos:44% 40%"><img loading="lazy" src="img/img/w_0bf3e73397.webp" alt="SOOP 하츠☆ 님 원화 / 3D 비교"><span>SOOP 하츠☆ 님</span></div><div class="shot" data-nopick data-desc="원화 · 윤 작가님"><img loading="lazy" src="img/img/w_772224b395.webp" alt="SOOP 체리몽 님"><img loading="lazy" src="img/img/w_a00bd1483d.webp" alt="SOOP 체리몽 님 원화 / 3D 비교"><span>SOOP 체리몽 님</span></div><div class="shot" data-desc="원화 · 끼룩이 작가님&#10;※ 신청자분 요청으로 원화에서 일부 수정된 부분이 있습니다."><img loading="lazy" src="img/img/w_2a6f6a76b5.webp" alt="SOOP 웅무 님"><img loading="lazy" src="img/img/w_0884483942.webp" alt="SOOP 웅무 님 원화 / 3D 비교"><span>SOOP 웅무 님</span></div>
+          <div class="shot" data-desc="원화 · 기존 Live2D 모델 기반"><img loading="lazy" src="img/img/w_2a4713d28b.webp" alt="치지직 까망 님"><img loading="lazy" src="img/img/w_ee5e25137a.webp" alt="치지직 까망 님 원화 / 3D 비교"><span>치지직 까망 님</span></div><div class="shot" data-desc="원화 · 끼룩이 작가님&#10;※ 신청자분 요청으로 원화에서 일부 수정된 부분이 있습니다."><img loading="lazy" src="img/img/w_3bea0c33d8.webp" alt="SOOP 하츠☆ 님" style="--pos:44% 40%"><img loading="lazy" src="img/img/w_0bf3e73397.webp" alt="SOOP 하츠☆ 님 원화 / 3D 비교"><span>SOOP 하츠☆ 님</span></div><div class="shot" data-nopick data-desc="원화 · 윤 작가님"><img loading="lazy" src="img/img/w_772224b395.webp" alt="SOOP 체리몽 님"><img loading="lazy" src="img/img/w_a00bd1483d.webp" alt="SOOP 체리몽 님 원화 / 3D 비교"><span>SOOP 체리몽 님</span></div><div class="shot" data-desc="원화 · 끼룩이 작가님&#10;※ 신청자분 요청으로 원화에서 일부 수정된 부분이 있습니다."><img loading="lazy" src="img/img/w_2a6f6a76b5.webp" alt="SOOP 웅무 님"><img loading="lazy" src="img/img/w_0884483942.webp" alt="SOOP 웅무 님 원화 / 3D 비교"><span>SOOP 웅무 님</span></div><div class="shot" data-desc="원화 · 끼룩이 작가님"><img loading="lazy" src="img/img/w_134d04e804.webp" alt="개인작 (원화 성형)"><img loading="lazy" src="img/img/w_305516049b.webp" alt="개인작 원화 / 3D 비교"><span>개인작</span></div>
           <div class="shot"><span>원화 성형</span></div>
           <div class="shot"><span>원화 성형</span></div>
           <div class="shot"><span>원화 성형</span></div>
