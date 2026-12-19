@@ -96,6 +96,8 @@ nav a:hover{background:var(--pink-soft);color:var(--pink-deep)}
 .ya-heart{font-style:normal;font-size:20px;color:var(--pink-deep);animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 @media (max-width:860px){.ya b{font-size:18px}}
+.ld{font-style:normal}.ld i{font-style:normal;animation:ldot 1.4s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes ldot{0%,60%,100%{opacity:.15}30%{opacity:1}}
 .avatar-slot img{width:100%;height:100%;object-fit:contain}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes shadow{50%{transform:translateX(-50%) scale(.85);opacity:.7}}
@@ -529,7 +531,7 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
           <!-- 대표 아바타 이미지(배경 투명 PNG) 넣는 자리:
                <img src="avatar.png" alt="대표 작업"> -->
           <div class="ya">
-            <span class="ya-tag">YOUR AVATAR HERE</span>
+            <span class="ya-tag">NOW LOADING<em class="ld"><i>.</i><i>.</i><i>.</i></em></span>
             <i class="ya-heart">♡</i>
           </div>
         </div>
