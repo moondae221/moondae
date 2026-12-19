@@ -245,6 +245,9 @@ section{padding:50px 0}
 .wlight{position:absolute;top:-10px;left:-10px;right:-10px;height:calc(100% + 20px);min-height:600px;z-index:20;background:rgba(59,58,52,.97);border-radius:24px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 64px 22px}
 .wlight.on{display:flex;animation:wfade .2s ease}
 .wl-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+.shot video{display:none}
+.wl-img video{max-width:100%;max-height:100%;border-radius:16px;background:#000}
+.wl-img video[hidden],.wl-img img[hidden]{display:none}
 .wl-img img{max-width:100%;max-height:100%;border-radius:16px;object-fit:contain}
 .wl-cap{text-align:center;color:#fff}
 .wl-cap b{display:block;font-size:15px}
@@ -653,10 +656,10 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
       <!-- 페이셜: 칸 복사해서 늘리면 됨. 예) <div class="shot"><img src="사진.png" alt=""><span>SOOP ○○님</span></div> -->
       <div class="wpanel" data-t="facial">
         <button class="warrow prev" aria-label="이전">‹</button>
-        <div class="wtrack"><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div></div>
+        <div class="wtrack"><div class="shot" data-desc="표정에 맞춰 파티클이 함께 나타납니다 · 마지막 장은 영상"><img loading="lazy" src="img/img/w_c53ea89aa8.webp" alt="표정 연동 파티클"><img loading="lazy" src="img/img/w_06b0bce72d.webp" alt="표정 연동 파티클 2"><video src="img/img/v_particle.mp4" muted loop playsinline preload="none"></video><span>표정 연동 파티클</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div></div>
         <button class="warrow next" aria-label="다음">›</button>
       </div>
-      <div class="wlight" id="wlight"><button class="wclose" aria-label="닫기">✕</button><button class="wl-nav prev" aria-label="이전 사진">‹</button><div class="wl-img"><img alt="크게 보기"></div><button class="wl-nav next" aria-label="다음 사진">›</button><div class="wl-cnt"></div><div class="wl-cap"><b></b><small></small></div></div>
+      <div class="wlight" id="wlight"><button class="wclose" aria-label="닫기">✕</button><button class="wl-nav prev" aria-label="이전 사진">‹</button><div class="wl-img"><img alt="크게 보기"><video controls muted loop playsinline hidden></video></div><button class="wl-nav next" aria-label="다음 사진">›</button><div class="wl-cnt"></div><div class="wl-cap"><b></b><small></small></div></div>
     </div>
   </section>
 
@@ -825,9 +828,10 @@ const MENU = [
         ['눈 특수 표정','20,000원',{max:20,picks:['하트눈','반짝눈','빙글눈','일자눈']},'오리지널 헤드'],
         ['얼굴 특수 표정','30,000원',{max:20,picks:['정색','눈물','홍조']},'|원화 기반 성형|페이셜|뚜따|닐로툰'],
         ['얼굴 특수 표정','40,000원',{max:20,picks:['정색','눈물','홍조']},'오리지널 헤드'],
-        ['하이라이트 비대칭','40,000원']
+        ['하이라이트 비대칭','40,000원'],
+        ['표정 연동 파티클','문의']
       ],
-      notes:['오리지널 헤드를 신청하시는 경우 눈 특수 표정은 20,000원, 얼굴 특수 표정은 40,000원입니다.','동물 귀 페이셜 연동: 눈 깜빡임 · 찡그림 · 놀람 등 표정에 따라 귀가 함께 움직입니다.','특수 표정: 눈 특수 표정(하트눈 · 반짝눈 · 빙글눈 · 일자눈), 얼굴 특수 표정(정색 · 눈물 · 홍조) 중 원하시는 표정을 골라 주세요. 이 외 표정은 원화가 있을 경우 작업 가능합니다.','페이셜 옵션은 페이셜 작업 시작 전까지 신청 부탁드립니다.','다른 작가님이 작업하신 아바타의 페이셜과 비슷하게 작업하지 않습니다.'] },
+      notes:['오리지널 헤드를 신청하시는 경우 눈 특수 표정은 20,000원, 얼굴 특수 표정은 40,000원입니다.','동물 귀 페이셜 연동: 눈 깜빡임 · 찡그림 · 놀람 등 표정에 따라 귀가 함께 움직입니다.','특수 표정: 눈 특수 표정(하트눈 · 반짝눈 · 빙글눈 · 일자눈), 얼굴 특수 표정(정색 · 눈물 · 홍조) 중 원하시는 표정을 골라 주세요. 이 외 표정은 원화가 있을 경우 작업 가능합니다.','표정 연동 파티클: 표정에 맞춰 하트 · 화남 표시 등 파티클이 함께 나타납니다. 금액은 문의 부탁드립니다.','페이셜 옵션은 페이셜 작업 시작 전까지 신청 부탁드립니다.','다른 작가님이 작업하신 아바타의 페이셜과 비슷하게 작업하지 않습니다.'] },
   ]},
   { group:'Setup', items:[
     { id:'hair', name:'뚜따', price:'옵션별 금액', desc:'헤어 · 의상 · 악세서리 등 파츠를 아바타에 맞춰 입히는 작업입니다.',
@@ -1044,21 +1048,24 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
     arrows(p);
   });
   /* 한 칸에 사진 여러 장: 첫 장이 대표, 누르면 넘겨보기 */
-  const lb=document.getElementById('wlight'), li=lb.querySelector('.wl-img img'),
+  const lb=document.getElementById('wlight'), li=lb.querySelector('.wl-img img'), lv=lb.querySelector('.wl-img video'),
         pv=lb.querySelector('.wl-nav.prev'), nx=lb.querySelector('.wl-nav.next'),
         cnt=lb.querySelector('.wl-cnt'), capB=lb.querySelector('.wl-cap b'), capS=lb.querySelector('.wl-cap small');
   let list=[], idx=0;
   document.querySelectorAll('.shot').forEach(sh=>{
-    const n=sh.querySelectorAll('img').length;
+    const n=sh.querySelectorAll('img,video').length;
     if(n>1){ const b=document.createElement('b'); b.className='many'; b.textContent='+'+(n-1); sh.appendChild(b); }
   });
   function show(){
-    li.src=list[idx].src; cnt.textContent=(idx+1)+' / '+list.length;
+    const it=list[idx], isV=it.tagName==='VIDEO';
+    li.hidden=isV; lv.hidden=!isV;
+    if(isV){ lv.src=it.getAttribute('src'); lv.play().catch(()=>{}); } else { lv.pause(); li.src=it.src; }
+    cnt.textContent=(idx+1)+' / '+list.length;
     cnt.hidden=pv.hidden=nx.hidden=list.length<2;
   }
   document.querySelectorAll('.wtrack').forEach(t=>t.addEventListener('click',e=>{
     const sh=e.target.closest('.shot'); if(!sh) return;
-    list=[...sh.querySelectorAll('img')]; if(!list.length) return;
+    list=[...sh.querySelectorAll('img,video')]; if(!list.length) return;
     idx=0; capB.textContent=sh.querySelector('span')?.textContent||''; capS.textContent=sh.dataset.desc||'';
     show(); lb.classList.add('on');
   }));
@@ -1068,8 +1075,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',e=>{ if(sx==null||list.length<2) return; const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>40){ d<0?nx.onclick(e):pv.onclick(e);} sx=null; });
   document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return;
-    if(e.key==='ArrowRight') nx.onclick(e); else if(e.key==='ArrowLeft') pv.onclick(e); else if(e.key==='Escape') lb.classList.remove('on'); });
-  lb.addEventListener('click',e=>{ if(e.target.closest('.wl-nav')) return; lb.classList.remove('on'); });
+    if(e.key==='ArrowRight') nx.onclick(e); else if(e.key==='ArrowLeft') pv.onclick(e); else if(e.key==='Escape'){ lb.classList.remove('on'); lv.pause(); } });
+  lb.addEventListener('click',e=>{ if(e.target.closest('.wl-nav')||e.target.closest('video')) return; lb.classList.remove('on'); lv.pause(); });
 })();
 
 /* ===== 신청 양식 =====
@@ -1144,7 +1151,7 @@ const FORM=[
       const c=l.querySelector('input'); if(!c.checked) return;
       const unit=won(c.dataset.p), pk=[...l.querySelectorAll('.pk.on')].map(b=>b.textContent), qi=l.querySelector('.qty i');
       const q=l.querySelector('.picks')?pk.length:(qi?+qi.textContent:1);
-      lines.push([c.dataset.n+(pk.length?` (${pk.join(', ')})`:'')+(c.dataset.max?` ×${q}`:''), unit*q, c.dataset.p==='무료'?'무료':'']);
+      lines.push([c.dataset.n+(pk.length?` (${pk.join(', ')})`:'')+(c.dataset.max?` ×${q}`:''), unit*q, c.dataset.p==='무료'?'무료':(c.dataset.p==='문의'?'문의':'')]);
     });
     const total=lines.reduce((a,l)=>a+l[1],0);
     return {lines,total,ask:lines.some(l=>l[2]==='문의')};
