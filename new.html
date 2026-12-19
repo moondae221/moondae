@@ -262,6 +262,10 @@ section{padding:50px 0}
 .wsoon .clover{width:28px;height:28px}
 .wsoon b{font-family:var(--cute);font-weight:400;font-size:20px}
 .wsoon span{font-size:14px;color:var(--sub)}
+.soon-shot{cursor:default}
+.soon-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;font-style:normal;font-family:var(--cute);font-size:19px;color:var(--sub)}
+.soon-t i{font-style:normal;animation:ldot 1.4s infinite}.soon-t i:nth-of-type(2){animation-delay:.2s}.soon-t i:nth-of-type(3){animation-delay:.4s}
+.soon-t b{font-weight:400;color:var(--pink-deep);margin-left:6px;animation:beat 1.6s ease-in-out infinite}
 .wnote{font-size:13.5px;color:var(--sub);margin:-4px 0 12px;max-width:none}
 .wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .wtab{-webkit-appearance:none;appearance:none;font:inherit;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--text);cursor:pointer;transition:.15s}
@@ -648,7 +652,9 @@ footer .wrap{display:flex;justify-content:space-between;padding:22px 22px 30px;f
       </div>
       <!-- 페이셜: 칸 복사해서 늘리면 됨. 예) <div class="shot"><img src="사진.png" alt=""><span>SOOP ○○님</span></div> -->
       <div class="wpanel" data-t="facial">
-        <div class="wsoon"><i class="clover"></i><b>페이셜 작업물은 준비 중입니다</b><span>곧 기본 페이셜 · 특수 표정 · 뽀잉눈 등 영상으로 채워질 예정이에요.</span></div>
+        <button class="warrow prev" aria-label="이전">‹</button>
+        <div class="wtrack"><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div><div class="shot soon-shot"><em class="soon-t">준비 중<i>.</i><i>.</i><i>.</i> <b>♡</b></em><span>페이셜</span></div></div>
+        <button class="warrow next" aria-label="다음">›</button>
       </div>
       <div class="wlight" id="wlight"><button class="wclose" aria-label="닫기">✕</button><button class="wl-nav prev" aria-label="이전 사진">‹</button><div class="wl-img"><img alt="크게 보기"></div><button class="wl-nav next" aria-label="다음 사진">›</button><div class="wl-cnt"></div><div class="wl-cap"><b></b><small></small></div></div>
     </div>
