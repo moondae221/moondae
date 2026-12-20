@@ -1231,6 +1231,11 @@ document.querySelectorAll('.acc-h').forEach(h=>h.addEventListener('click',()=>h.
     const el=id&&id!=='top'?document.getElementById(id):document.body;
     if(!el) return; ev.preventDefault();
     el.scrollIntoView({behavior:'smooth',block:'start'});
+    // 아이폰(사파리)은 위 방법이 바깥 페이지를 못 움직여서, 포커스로 한 번 더 이동
+    if(/iP(hone|ad|od)|Macintosh.*Mobile|Safari/.test(navigator.userAgent)&&!/Chrome|CriOS|Android/.test(navigator.userAgent)){
+      const h=el.querySelector('h2')||el; if(!h.hasAttribute('tabindex')) h.setAttribute('tabindex','-1');
+      h.style.outline='none'; setTimeout(()=>h.focus(),30);
+    }
   });
 })();
 
