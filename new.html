@@ -1197,6 +1197,8 @@ document.querySelectorAll('.acc-h').forEach(h=>h.addEventListener('click',()=>h.
   const t=document.getElementById('toc');
   if(!inFrame||!t||!('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('in-frame');
+  // iframe 안쪽이 따로 스크롤되면 위가 잘려 보이므로 항상 맨 위로 고정
+  window.addEventListener('scroll',()=>{ if(window.scrollY) window.scrollTo(0,0); },{passive:true});
   const box=document.createElement('div');
   box.style.cssText='position:absolute;left:0;top:0;width:1px;pointer-events:none;visibility:hidden';
   document.body.appendChild(box);
