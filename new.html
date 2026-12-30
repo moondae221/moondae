@@ -1196,6 +1196,8 @@ document.querySelectorAll('.acc-h').forEach(h=>h.addEventListener('click',()=>h.
   let inFrame=false; try{inFrame=window.self!==window.top}catch(e){inFrame=true}
   const t=document.getElementById('toc');
   if(!inFrame||!t||!('IntersectionObserver' in window)) return;
+  // 아트머그처럼 페이지를 통째로 펼쳐 넣은 경우에만 적용 (미리보기처럼 안에서 스크롤되는 창은 그대로 둠)
+  if(window.innerHeight < document.documentElement.scrollHeight - 5) return;
   document.documentElement.classList.add('in-frame');
   // iframe 안쪽이 따로 스크롤되면 위가 잘려 보이므로 항상 맨 위로 고정
   window.addEventListener('scroll',()=>{ if(window.scrollY) window.scrollTo(0,0); },{passive:true});
