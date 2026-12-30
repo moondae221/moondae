@@ -938,6 +938,7 @@ const SLOTS={
   '2027-02':{total:4, used:2}
 };
 const OFF=[];          // 휴무 날짜 예) '2027-02-14'
+const CLOSED_UNTIL={'2027-02':13};  // 그 달에서 이 날짜까지 '마감' 표시 (예약으로 찬 날짜)
 const WEEKLY_OFF=[];   // 매주 쉬는 요일 (0=일 ~ 6=토) 예) [0]
 /* 맨 위 '○월 작업 가능' 배지: SLOTS에서 자동으로 계산 */
 (function(){
@@ -965,7 +966,7 @@ function render(){
     const k=key(d), wd=new Date(y,m,d).getDay(), cls=['day']; let t='';
     if(wd===0||wd===6) cls.push('we');
     if(OFF.includes(k)||WEEKLY_OFF.includes(wd)){ cls.push('off'); t='휴무'; }
-    else if(sl){ if(full){cls.push('x'); t='마감';} else cls.push('o'); }
+    else if(sl){ const cu=CLOSED_UNTIL[k.slice(0,7)]; if(full||(cu&&d<=cu)){cls.push('x'); t='마감';} else cls.push('o'); }
     if(k===tk) cls.push('today');
     html+=`<div class="${cls.join(' ')}"><span class="n">${d}</span><span class="t">${t}</span></div>`;
   }
